@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duyog Staycation — Book Your Stay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Hero ── -->
+  <div class="hero">
+    <div class="hero-tag">Duyog &amp; Staycation</div>
+    <h1>Reserve Your<br><em>Sanctuary</em></h1>
+    <p>Handcrafted experiences in city's embrace</p>
+  </div>
+
+  <!-- ── Step tabs ── -->
+  <div class="tabs">
+    <div class="tab active" onclick="goStep(0)">Casa Huni</div>
+    <div class="tab" onclick="goStep(1)">Casa Lipay</div>
+    <!--
+    <div class="tab" onclick="goStep(2)">03 Details</div>
+    <div class="tab" onclick="goStep(3)">04 Summary</div>
+    -->   
+  </div>
+
+  <div class="main">
+
+    <!-- Step progress bar -->
+    <div class="step-indicator">
+      <div class="step active" id="s0"></div>
+      <div class="step" id="s1"></div>
+      <div class="step" id="s2"></div>
+      <div class="step" id="s3"></div>
+    </div>
+
+    <!-- ── Step 1: Room ── -->
+    <div class="panel active" id="panel-0">
+      <div class="section-title">Choose Your Room</div>
+      <div class="room-grid" id="room-grid"></div>
+      <button class="btn" onclick="goStep(1)" id="btn-room" disabled>Continue to Dates</button>
+    </div>
+
+    <!-- ── Step 2: Dates ── -->
+    <div class="panel" id="panel-1">
+      <div class="section-title">Select Your Dates</div>
+      <div class="card">
+        <div class="cal-header">
+          <button class="cal-nav" onclick="changeMonth(-1)">&#8249;</button>
+          <div class="cal-title" id="cal-title"></div>
+          <button class="cal-nav" onclick="changeMonth(1)">&#8250;</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#f0f6f2;border:1px solid #4a7c5e"></div>Available
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#fce8e8;border:1px solid #c0392b"></div>Booked
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#1a3a2a"></div>Selected
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#d4e8dc"></div>In range
+          </div>
+        </div>
+      </div>
+      <div class="notice" id="date-notice">Click a date to set check-in, then click another for check-out.</div>
+      <button class="btn" onclick="goStep(2)" id="btn-dates" disabled>Continue to Details</button>
+      <button class="btn btn-outline" onclick="goStep(0)" style="margin-top:.5rem">Back</button>
+    </div>
+
+    <!-- ── Step 3: Guest Details ── -->
+    <div class="panel" id="panel-2">
+      <div class="section-title">Guest Details</div>
+      <div class="card">
+        <div class="input-row">
+          <div class="input-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="Maria" oninput="validateDetails()">
+          </div>
+          <div class="input-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Santos" oninput="validateDetails()">
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="you@example.com" oninput="validateDetails()">
+          </div>
+          <div class="input-group">
+            <label>Phone</label>
+            <input type="tel" id="phone" placeholder="+63 9XX XXX XXXX" oninput="validateDetails()">
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Adults</label>
+            <select id="adults">
+              <option>1</option>
+              <option selected>2</option>
+              <option>3</option>
+              <option>4</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Children</label>
+            <select id="children">
+              <option selected>0</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <button class="btn" onclick="goStep(3)" id="btn-details" disabled>Review Booking</button>
+      <button class="btn btn-outline" onclick="goStep(1)" style="margin-top:.5rem">Back</button>
+    </div>
+
+    <!-- ── Step 4: Summary ── -->
+    <div class="panel" id="panel-3">
+      <div class="section-title">Booking Summary</div>
+      <div class="card" id="summary-card"></div>
+      <button class="btn" onclick="confirmBooking()" style="background:var(--gold);color:var(--forest)">
+        Confirm &amp; Book Now
+      </button>
+      <div id="email-error" style="display:none;background:#fce8e8;border:1px solid #f5a5a5;border-radius:8px;padding:.75rem 1rem;font-size:13px;color:#c0392b;margin-top:.75rem"></div>
+      <button class="btn btn-outline" onclick="goStep(2)" style="margin-top:.5rem">Back</button>
+    </div>
+
+  </div><!-- /.main -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>emailjs.init('SZ2JH3PBZOciTMtLW');</script>
+  <script src="script.js"></script>
+</body>
+</html>

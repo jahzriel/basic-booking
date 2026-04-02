@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #faf8f3;
+  --forest: #1a3a2a;
+  --sage: #4a7c5e;
+  --gold: #c9a84c;
+  --warm: #e8e0d0;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --danger: #c0392b;
+  --success: #2e7d5e;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Hero ── */
+.hero {
+  background: var(--forest);
+  color: #fff;
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .75rem;
+  opacity: .9;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-bottom: .5rem;
+}
+
+.hero p {
+  font-size: 14px;
+  opacity: .65;
+  font-weight: 300;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  background: var(--forest);
+  border-top: 1px solid rgba(255,255,255,.1);
+  overflow-x: auto;
+}
+
+.tab {
+  flex: 1;
+  padding: .75rem .5rem;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: .2s;
+  min-width: 80px;
+}
+
+.tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ── Main layout ── */
+.main {
+  padding: 1.25rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--forest);
+  margin-bottom: 1rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+
+/* ── Room cards ── */
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+}
+
+.room-card {
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: .875rem;
+  cursor: pointer;
+  transition: .2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+
+.room-card:hover { border-color: var(--sage); }
+.room-card.selected { border-color: var(--forest); background: #f0f6f2; }
+
+.room-icon { font-size: 24px; margin-bottom: .5rem; }
+
+.room-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--forest);
+  margin-bottom: .25rem;
+}
+
+.room-rate { font-size: 12px; color: var(--muted); }
+.room-rate span { font-weight: 600; color: var(--sage); }
+
+/* ── Calendar ── */
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.cal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--forest);
+}
+
+.cal-nav {
+  background: none;
+  border: 1px solid var(--warm);
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--forest);
+  transition: .15s;
+}
+
+.cal-nav:hover { background: var(--forest); color: #fff; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cal-day-name {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: .4rem 0;
+  font-weight: 500;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: default;
+  transition: .15s;
+  position: relative;
+}
+
+.cal-day.empty { background: transparent; }
+.cal-day.available { cursor: pointer; background: #f0f6f2; color: var(--forest); }
+.cal-day.available:hover { background: var(--sage); color: #fff; }
+.cal-day.booked { background: #fce8e8; color: #c0392b; cursor: not-allowed; text-decoration: line-through; font-size: 11px; }
+.cal-day.selected-start,
+.cal-day.selected-end { background: var(--forest); color: #fff; font-weight: 500; }
+.cal-day.selected-range { background: #d4e8dc; color: var(--forest); }
+.cal-day.past { color: #ccc; cursor: not-allowed; }
+.cal-day.today { border: 1px solid var(--gold); }
+
+/* ── Legend ── */
+.legend {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: .75rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* ── Summary ── */
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .5rem 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+.summary-row:last-of-type { border-bottom: none; }
+.summary-label { color: var(--muted); }
+.summary-value { font-weight: 500; color: var(--forest); }
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .875rem 0 .25rem;
+  border-top: 2px solid var(--forest);
+  margin-top: .5rem;
+}
+
+.total-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--forest);
+}
+
+.total-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: block;
+  width: 100%;
+  padding: .875rem;
+  background: var(--forest);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .2s;
+  text-align: center;
+  margin-top: .75rem;
+}
+
+.btn:hover { background: var(--sage); }
+.btn:disabled { background: #ccc; cursor: not-allowed; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--forest);
+  border: 1px solid var(--forest);
+}
+
+.btn-outline:hover { background: var(--forest); color: #fff; }
+
+/* ── Form inputs ── */
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  margin-bottom: .75rem;
+}
+
+.input-group { display: flex; flex-direction: column; gap: .35rem; }
+
+.input-group label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.input-group input,
+.input-group select {
+  padding: .6rem .875rem;
+  border: 1px solid var(--warm);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  transition: .15s;
+  width: 100%;
+}
+
+.input-group input:focus,
+.input-group select:focus { border-color: var(--sage); }
+
+/* ── Step indicator ── */
+.step-indicator {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+}
+
+.step {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--warm);
+  transition: .3s;
+}
+
+.step.active { background: var(--forest); }
+.step.done { background: var(--sage); }
+
+/* ── Panels ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── Notice ── */
+.notice {
+  background: #fff8e8;
+  border: 1px solid #f0d98a;
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  font-size: 13px;
+  color: #7a5c00;
+  margin-bottom: 1rem;
+}
+
+/* ── Tag ── */
+.tag {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ── Responsive ── */
+@media (max-width: 400px) {
+  .input-row { grid-template-columns: 1fr; }
+  .room-grid { grid-template-columns: repeat(2, 1fr); }
+}
